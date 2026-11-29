@@ -76,11 +76,11 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
         }`}
       >
         <div
-          className={`relative mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 transition-[padding] duration-500 sm:px-8 ${
+          className={`relative mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 transition-[padding] sm:gap-6 duration-500 sm:px-8 ${
             scrolled ? "py-3" : "py-6"
           }`}
         >
-          <nav className="hidden items-center gap-7 xl:flex" aria-label="Main">
+          <nav className="hidden items-center gap-5 xl:flex 2xl:gap-7" aria-label="Main">
             {/* The current page is only known in the browser, so it gets its own boundary. */}
             <Suspense fallback={<NavLinks pathname="" items={LEFT} />}>
               <CurrentNavLinks items={LEFT} />
@@ -89,13 +89,13 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
 
           <Link
             href="/"
-            className="py-2 font-display text-xl uppercase tracking-[0.22em] sm:text-2xl sm:tracking-[0.3em] xl:absolute xl:left-1/2 xl:-translate-x-1/2"
+            className="whitespace-nowrap py-2 font-display text-[0.95rem] uppercase tracking-[0.1em] min-[400px]:text-lg min-[400px]:tracking-[0.18em] sm:text-2xl sm:tracking-[0.26em] xl:absolute xl:left-1/2 xl:-translate-x-1/2 xl:text-xl xl:tracking-[0.2em]"
           >
             {SITE_NAME}
           </Link>
 
-          <div className="flex items-center gap-3 xl:gap-7">
-            <nav className="hidden items-center gap-7 xl:flex" aria-label="More">
+          <div className="flex items-center gap-2 sm:gap-3 xl:gap-7">
+            <nav className="hidden items-center gap-5 xl:flex 2xl:gap-7" aria-label="More">
               <Suspense fallback={<NavLinks pathname="" items={RIGHT} />}>
                 <CurrentNavLinks items={RIGHT} />
               </Suspense>
@@ -136,7 +136,7 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
             href="/"
             onClick={() => setMenu(false)}
             tabIndex={menu ? 0 : -1}
-            className="font-display text-xl uppercase tracking-[0.22em] sm:text-2xl sm:tracking-[0.3em]"
+            className="whitespace-nowrap font-display text-[0.95rem] uppercase tracking-[0.1em] min-[400px]:text-lg min-[400px]:tracking-[0.18em] sm:text-2xl sm:tracking-[0.26em]"
           >
             {SITE_NAME}
           </Link>

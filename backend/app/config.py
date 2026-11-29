@@ -30,7 +30,7 @@ class Config:
     SQLALCHEMY_ENGINE_OPTIONS = {"pool_pre_ping": True}
 
     FRONTEND_URL = os.environ.get("FRONTEND_URL", "http://localhost:3210").rstrip("/")
-    SITE_NAME = os.environ.get("SITE_NAME", "YourName")
+    SITE_NAME = os.environ.get("SITE_NAME", "Luxe Travel RV")
 
     # Payments. With no Stripe key (development only) bookings are confirmed
     # immediately by a mock checkout so the whole flow can be exercised locally.

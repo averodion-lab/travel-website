@@ -1,7 +1,7 @@
 import { PREVIEW, previewApi } from "./preview";
 
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5001").replace(/\/$/, "");
-export const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME ?? "YourName";
+export const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME ?? "Luxe Travel RV";
 
 export type Camper = {
   id: number;

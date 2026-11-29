@@ -27,7 +27,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `Luxury RV Rental, Delivered to Your Campsite | ${SITE_NAME}`,
+    default: `Luxury RV Rental Delivered to Your Campsite | ${SITE_NAME}`,
     template: `%s | ${SITE_NAME}`,
   },
   description:

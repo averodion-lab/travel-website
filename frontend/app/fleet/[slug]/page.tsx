@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: PageProps<"/fleet/[slug]">): 
   const camper = slug === PREVIEW_TRAILER.slug ? PREVIEW_TRAILER : null;
   if (!camper) return { title: "Camper", robots: { index: false } };
   return pageMeta({
-    title: `${camper.name} Rental: 2026 Keystone Montana 3795FK`,
+    title: "2026 Keystone Montana 3795FK Rental",
     description: `A 40 ft luxury fifth wheel that sleeps ${camper.sleeps}: king bedroom, theater seating, fireplace and full kitchen. ${rate(camper.daily_rate)} a night. Check dates and book online.`,
     path: `/fleet/${camper.slug}`,
     image: OG.trailer,

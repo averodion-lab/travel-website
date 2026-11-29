@@ -8,7 +8,7 @@ import GearIcon from "@/components/GearIcon";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
-import type { Park, ParksResponse } from "@/lib/api";
+import { SITE_NAME, type Park, type ParksResponse } from "@/lib/api";
 import { rate } from "@/lib/format";
 import { SITE_NEEDS, getParks, parkHero, rampWhere, terrainLabel } from "@/lib/parks";
 import { PREVIEW_PARKS, PREVIEW_TRAILER } from "@/lib/preview";
@@ -41,8 +41,15 @@ function deliveryPrice(park: Park, data: ParksResponse) {
 }
 
 /** "Vogel State Park RV Rental", or "… RV Park Rental" when the name already says RV. */
+/** Park name + "RV Rental", shortened when the full title (with " | " and the
+ * site name) would pass the 60 characters search engines show. */
 function parkTitle(park: Park) {
-  return /\bRV\b/.test(park.name) ? `${park.name} Rental` : `${park.name} RV Rental`;
+  const room = 60 - ` | ${SITE_NAME}`.length;
+  for (const t of [`${park.name} RV Rental`, `${park.name} Rental`, park.name]) {
+    if (/\bRV\b/.test(park.name) && t.endsWith(" RV Rental")) continue;
+    if (t.length <= room) return t;
+  }
+  return park.name;
 }
 
 // From the built-in park list (kept in sync with catalog.py), so the metadata

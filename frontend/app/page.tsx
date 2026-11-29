@@ -229,7 +229,7 @@ async function Parks() {
 }
 
 export const metadata: Metadata = pageMeta({
-  title: "Luxury RV Rental, Delivered to Your Campsite",
+  title: "Luxury RV Rental Delivered to Your Campsite",
   description:
     "Rent a luxury 40 ft fifth wheel from Canton, GA. We deliver and set it up at campgrounds across Georgia, the Smokies and the Southeast. Book online.",
   path: "/",
