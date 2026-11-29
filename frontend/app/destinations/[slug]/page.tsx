@@ -103,6 +103,11 @@ async function Details({ slug }: { slug: string }) {
               {data.transport.base}. {terrainLabel(park)}.
             </p>
             <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
+              {park.booking_url && (
+                <a href={park.booking_url} target="_blank" rel="noopener noreferrer" className="tap eyebrow text-clay hover:underline">
+                  Reserve your campsite ↗
+                </a>
+              )}
               <a href={park.url} target="_blank" rel="noopener noreferrer" className="tap eyebrow text-clay hover:underline">
                 Park website ↗
               </a>

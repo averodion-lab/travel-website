@@ -25,3 +25,11 @@ def test_parks_api_includes_the_ramp(client):
     assert parks["harrison-bay"]["ramp"]["name"] == "Wolftever Bridge boat launch"
     assert parks["harrison-bay"]["ramp"]["in_park"] is True
     assert parks["vogel"]["ramp"] is None
+
+
+def test_booking_links_are_https_and_known_parks():
+    from app.catalog import BOOKING_URLS, PARKS
+
+    slugs = {p.slug for p in (PARKS.values() if isinstance(PARKS, dict) else PARKS)}
+    assert set(BOOKING_URLS) <= slugs
+    assert all(u.startswith("https://") for u in BOOKING_URLS.values())

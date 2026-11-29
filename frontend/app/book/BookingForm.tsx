@@ -433,6 +433,16 @@ export default function BookingForm() {
                     >
                       Park website ↗
                     </a>
+                    {parkInfo.booking_url && (
+                      <a
+                        href={parkInfo.booking_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="tap eyebrow mt-3 ml-5 inline-block text-clay hover:underline"
+                      >
+                        Reserve your campsite ↗
+                      </a>
+                    )}
                   </div>
                 )}
               </section>

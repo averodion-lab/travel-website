@@ -129,6 +129,7 @@ export const PREVIEW_PARKS: ParksResponse = {
           "terrain": "any"
         }
       ],
+      "booking_url": "https://gastateparks.reserveamerica.com/campsiteFilterAction.do?sitefilter=Campsite%20Electric&startIdx=0&contractCode=GA&parkId=530201",
       "city": "Blairsville",
       "delivery_miles": 92,
       "description": "At the base of Blood Mountain in the Chattahoochee National Forest, with a 22-acre mountain lake (Lake Trahlyta) and full-hookup RV sites.",
@@ -164,6 +165,7 @@ export const PREVIEW_PARKS: ParksResponse = {
           "terrain": "any"
         }
       ],
+      "booking_url": "https://gastateparks.reserveamerica.com/campsiteFilterAction.do?sitefilter=Campsite%20Electric&startIdx=0&contractCode=GA&parkId=530158",
       "city": "Chatsworth",
       "delivery_miles": 61,
       "description": "High-elevation overlooks, hiking trails and a tucked-away mountain lake with a swimming beach. RV sites have water and electric hookups.",
@@ -208,6 +210,7 @@ export const PREVIEW_PARKS: ParksResponse = {
           "terrain": "any"
         }
       ],
+      "booking_url": null,
       "city": "Blairsville",
       "delivery_miles": 79,
       "description": "In the Blue Ridge Mountains, with full hookups, mountain views and direct access to Lake Nottely for boating and fishing.",
@@ -260,6 +263,7 @@ export const PREVIEW_PARKS: ParksResponse = {
           "terrain": "any"
         }
       ],
+      "booking_url": "https://newbook.thousandtrails.com/carolina-landing-rv-resort/?force_category_type_id=2",
       "city": "Fair Play",
       "delivery_miles": 106,
       "description": "In the Appalachian foothills right on the shore of Lake Hartwell: classic lakeside camping with full hookups for large rigs.",
@@ -302,6 +306,7 @@ export const PREVIEW_PARKS: ParksResponse = {
           "terrain": "any"
         }
       ],
+      "booking_url": "https://www.sugarlakervpark.com/reservation-request/",
       "city": "Travelers Rest",
       "delivery_miles": 163,
       "description": "A peaceful park near the Blue Ridge Mountains, centered on a private 3-acre fishing lake, with spacious full-hookup sites.",
@@ -337,6 +342,7 @@ export const PREVIEW_PARKS: ParksResponse = {
           "terrain": "any"
         }
       ],
+      "booking_url": "https://camp.spaciousskiescampgrounds.com/bear-den/",
       "city": "Spruce Pine",
       "delivery_miles": 245,
       "description": "High in the Blue Ridge Mountains, right off the Blue Ridge Parkway, with a private lake, forest trails and full RV hookups.",
@@ -372,6 +378,7 @@ export const PREVIEW_PARKS: ParksResponse = {
           "terrain": "any"
         }
       ],
+      "booking_url": "https://app.fireflyreservations.com/reserve/property/BlueRidgeFallsRVResort",
       "city": "Lake Toxaway",
       "delivery_miles": 150,
       "description": "A mountain retreat surrounded by creeks and waterfalls, a base for hiking, kayaking and rock climbing.",
@@ -407,6 +414,7 @@ export const PREVIEW_PARKS: ParksResponse = {
           "terrain": "any"
         }
       ],
+      "booking_url": "https://booking.staylist.app/twincreek",
       "city": "Gatlinburg",
       "delivery_miles": 177,
       "description": "A wooded resort bordering Great Smoky Mountains National Park, with a running creek and fully equipped concrete RV pads.",
@@ -451,6 +459,7 @@ export const PREVIEW_PARKS: ParksResponse = {
           "terrain": "any"
         }
       ],
+      "booking_url": "https://resnexus.com/resnexus/reservations/book/356BF29C-8D5A-4B6D-8423-A88C64BAAC0A",
       "city": "Hermitage",
       "delivery_miles": 226,
       "description": "Right on the shore of Percy Priest Lake: lakefront sites with concrete pads and full hookups, a short drive from Nashville.",
@@ -502,6 +511,7 @@ export const PREVIEW_PARKS: ParksResponse = {
           "terrain": "any"
         }
       ],
+      "booking_url": null,
       "city": "Langston",
       "delivery_miles": 122,
       "description": "On the eastern shore of 68,000-acre Lake Guntersville, with waterfront access, mountain-lake views and full hookups.",
@@ -553,6 +563,7 @@ export const PREVIEW_PARKS: ParksResponse = {
           "terrain": "any"
         }
       ],
+      "booking_url": "https://gastateparks.reserveamerica.com/campsiteFilterAction.do?sitefilter=Campsite%20Electric&startIdx=0&contractCode=GA&parkId=530364",
       "city": "Acworth",
       "delivery_miles": 28,
       "description": "On a wooded peninsula in Lake Allatoona, about half an hour from our base, with RV sites that have water and electric hookups.",
@@ -604,6 +615,7 @@ export const PREVIEW_PARKS: ParksResponse = {
           "terrain": "any"
         }
       ],
+      "booking_url": "https://gastateparks.reserveamerica.com/campsiteFilterAction.do?sitefilter=Campsite%20Electric&startIdx=0&contractCode=GA&parkId=531350",
       "city": "Gainesville",
       "delivery_miles": 62,
       "description": "The only state park on Lake Lanier, with a sandy swimming beach, a boat ramp and roomy RV sites with water and electric hookups.",
@@ -646,6 +658,7 @@ export const PREVIEW_PARKS: ParksResponse = {
           "terrain": "any"
         }
       ],
+      "booking_url": "https://reservations.unicoilodge.com/",
       "city": "Helen",
       "delivery_miles": 75,
       "description": "In the North Georgia mountains just outside the Alpine town of Helen, with a small lake, trails to Anna Ruby Falls and water and electric RV sites.",
@@ -681,6 +694,7 @@ export const PREVIEW_PARKS: ParksResponse = {
           "terrain": "any"
         }
       ],
+      "booking_url": "https://gastateparks.reserveamerica.com/campsiteFilterAction.do?sitefilter=Campsite%20Electric&startIdx=0&contractCode=GA&parkId=530148",
       "city": "Rising Fawn",
       "delivery_miles": 97,
       "description": "On the edge of a deep sandstone gorge on Lookout Mountain, with waterfalls, canyon-rim trails and water and electric RV sites.",
@@ -725,6 +739,7 @@ export const PREVIEW_PARKS: ParksResponse = {
           "terrain": "any"
         }
       ],
+      "booking_url": "https://reserve.southcarolinaparks.com/devils-fork",
       "city": "Salem",
       "delivery_miles": 133,
       "description": "The only public access to Lake Jocassee, with clear mountain water and waterfalls. Lakeside RV sites with water and electric; some take rigs up to 40 feet.",
@@ -777,6 +792,7 @@ export const PREVIEW_PARKS: ParksResponse = {
           "terrain": "any"
         }
       ],
+      "booking_url": "https://reserve.tnstateparks.com/harrison-bay",
       "city": "Harrison",
       "delivery_miles": 100,
       "description": "On the shore of Chickamauga Lake near Chattanooga, with a marina and lakeside RV sites with water and electric hookups.",
@@ -828,6 +844,7 @@ export const PREVIEW_PARKS: ParksResponse = {
           "terrain": "any"
         }
       ],
+      "booking_url": "https://reserve.alapark.com/lake-guntersville",
       "city": "Guntersville",
       "delivery_miles": 127,
       "description": "High on the bluffs above Lake Guntersville, with full-hookup sites (water, electric and sewer), forest trails and a lakeside beach.",
@@ -871,6 +888,7 @@ export const PREVIEW_PARKS: ParksResponse = {
           "terrain": "any"
         }
       ],
+      "booking_url": null,
       "city": "Hartselle",
       "delivery_miles": 174,
       "description": "A quiet, rural park in the Appalachian foothills with a fishing pond, a golf course and pull-through RV sites.",
@@ -904,6 +922,7 @@ export const PREVIEW_PARKS: ParksResponse = {
           "terrain": "any"
         }
       ],
+      "booking_url": "https://stayatwindrockpark.com/",
       "city": "Oliver Springs",
       "delivery_miles": 179,
       "description": "A privately owned off-road park with hundreds of miles of ATV and off-road trails, open around the clock. The campground has dry camping and full-hookup sites, and rigs well over 40 feet are regulars (the road up is steep and winding: gear down). A land-use permit is needed to ride.",
@@ -939,6 +958,7 @@ export const PREVIEW_PARKS: ParksResponse = {
           "terrain": "any"
         }
       ],
+      "booking_url": "https://www.campspot.com/book/top-trails-ohv-park",
       "city": "Talladega",
       "delivery_miles": 130,
       "description": "A 2,800-acre off-road park with more than 100 miles of ATV, UTV and dirt-bike trails. Its website lists primitive camping and full RV hookups.",
@@ -974,6 +994,7 @@ export const PREVIEW_PARKS: ParksResponse = {
           "terrain": "any"
         }
       ],
+      "booking_url": "https://carolinaadventureworld.com/stay/rv-park/",
       "city": "Winnsboro",
       "delivery_miles": 285,
       "description": "A 2,600-acre off-road park with 100+ miles of ATV, UTV and dirt-bike trails. Its website lists RV sites with water and electric and an improved dry-camping option.",
@@ -1009,6 +1030,7 @@ export const PREVIEW_PARKS: ParksResponse = {
           "terrain": "any"
         }
       ],
+      "booking_url": "https://direct-book.com/properties/gaoffroadadventures",
       "city": "Union Point",
       "delivery_miles": 128,
       "description": "A big off-road resort east of Atlanta, with more than 100 miles of trails for ATVs, side-by-sides and 4x4s, and RV parks and cabins on site.",
@@ -1044,6 +1066,7 @@ export const PREVIEW_PARKS: ParksResponse = {
           "terrain": "any"
         }
       ],
+      "booking_url": null,
       "city": "Jacksonville",
       "delivery_miles": 98,
       "description": "A mountain off-road park with ATV trails and an on-site campground; directory listings mention primitive camping and RV hookups.",

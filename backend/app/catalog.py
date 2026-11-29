@@ -155,6 +155,10 @@ class Park:
         return RAMPS.get(self.slug)
 
     @property
+    def booking_url(self) -> str | None:
+        return BOOKING_URLS.get(self.slug)
+
+    @property
     def addons(self) -> list[Addon]:
         return [a for a in ADDONS.values() if a.terrain == "any" or a.terrain in self.terrain]
 
@@ -166,6 +170,7 @@ class Park:
             "state": self.state,
             "city": self.city,
             "url": self.url,
+            "booking_url": self.booking_url,
             "description": self.description,
             "lat": self.lat,
             "lng": self.lng,
@@ -306,6 +311,31 @@ PARKS: dict[str, Park] = {
 # boat ramps from OpenStreetMap (leisure=slipway), Nov 2026; names, fees and
 # "inside the park" from the parks' own pages and ramp directories. Every
 # park with "lake" terrain must have one (tests/test_ramps.py).
+# Each park's own page for booking a campsite (checked Nov 2026). Missing for
+# parks that only take bookings by phone (Lake Nottely, Mountain Lakes, Quail
+# Creek, Choccolocco): their website link is shown instead.
+BOOKING_URLS: dict[str, str] = {
+    "vogel": "https://gastateparks.reserveamerica.com/campsiteFilterAction.do?sitefilter=Campsite%20Electric&startIdx=0&contractCode=GA&parkId=530201",
+    "fort-mountain": "https://gastateparks.reserveamerica.com/campsiteFilterAction.do?sitefilter=Campsite%20Electric&startIdx=0&contractCode=GA&parkId=530158",
+    "red-top-mountain": "https://gastateparks.reserveamerica.com/campsiteFilterAction.do?sitefilter=Campsite%20Electric&startIdx=0&contractCode=GA&parkId=530364",
+    "don-carter": "https://gastateparks.reserveamerica.com/campsiteFilterAction.do?sitefilter=Campsite%20Electric&startIdx=0&contractCode=GA&parkId=531350",
+    "cloudland-canyon": "https://gastateparks.reserveamerica.com/campsiteFilterAction.do?sitefilter=Campsite%20Electric&startIdx=0&contractCode=GA&parkId=530148",
+    "unicoi": "https://reservations.unicoilodge.com/",
+    "carolina-landing": "https://newbook.thousandtrails.com/carolina-landing-rv-resort/?force_category_type_id=2",
+    "sugar-lake": "https://www.sugarlakervpark.com/reservation-request/",
+    "bear-den": "https://camp.spaciousskiescampgrounds.com/bear-den/",
+    "blue-ridge-falls": "https://app.fireflyreservations.com/reserve/property/BlueRidgeFallsRVResort",
+    "twin-creek": "https://booking.staylist.app/twincreek",
+    "nashville-shores": "https://resnexus.com/resnexus/reservations/book/356BF29C-8D5A-4B6D-8423-A88C64BAAC0A",
+    "devils-fork": "https://reserve.southcarolinaparks.com/devils-fork",
+    "harrison-bay": "https://reserve.tnstateparks.com/harrison-bay",
+    "lake-guntersville": "https://reserve.alapark.com/lake-guntersville",
+    "windrock": "https://stayatwindrockpark.com/",
+    "top-trails": "https://www.campspot.com/book/top-trails-ohv-park",
+    "carolina-adventure-world": "https://carolinaadventureworld.com/stay/rv-park/",
+    "durhamtown": "https://direct-book.com/properties/gaoffroadadventures",
+}
+
 RAMPS: dict[str, Ramp] = {
     "red-top-mountain": Ramp("Red Top Mountain boat ramp", 34.14711, -84.71862, True, 0.6, "Park parking fee"),
     "don-carter": Ramp("Don Carter State Park boat ramp", 34.39073, -83.73889, True, 0.4, "Park parking fee"),

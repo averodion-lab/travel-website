@@ -84,6 +84,7 @@ function popupHtml(p: Park) {
       <p class="pm-text">${esc(p.description)}</p>
       ${extras ? `<div class="pm-chips">${extras}</div>` : ""}
       ${p.ramp ? rampHtml(p.ramp, p.slug) : ""}
+      ${p.booking_url ? `<a class="pm-more" href="${esc(p.booking_url)}" target="_blank" rel="noopener noreferrer">Reserve your campsite on the park's site ↗</a>` : ""}
       <a class="pm-book" data-pick="${esc(p.slug)}" href="${BASE}/fleet?park=${encodeURIComponent(p.slug)}#book">Book the trailer here →</a>
       <a class="pm-more" href="${BASE}/destinations/${encodeURIComponent(p.slug)}">Park details, delivery price and extras →</a>
     </div>`;
@@ -491,6 +492,16 @@ export default function ParksMap({
                         (opens the park&apos;s website)
                       </span>
                     </a>
+                    {p.booking_url && (
+                      <a
+                        href={p.booking_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="tap eyebrow mt-2 inline-block text-clay-dark hover:underline"
+                      >
+                        Reserve your campsite ↗
+                      </a>
+                    )}
                   </div>
                   <span
                     className={`pm-dot pm-${kind(p)} mt-2 shrink-0`}

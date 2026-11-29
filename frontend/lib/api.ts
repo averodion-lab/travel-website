@@ -59,6 +59,8 @@ export type Park = {
   state: string;
   city: string;
   url: string;
+  /** The park's own page for booking a campsite; null if it books by phone. */
+  booking_url: string | null;
   description: string;
   lat: number;
   lng: number;
