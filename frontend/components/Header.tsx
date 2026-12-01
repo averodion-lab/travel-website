@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Wordmark from "@/components/Wordmark";
 import { SITE_NAME } from "@/lib/api";
 
 const NAV = [
@@ -90,9 +91,10 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
 
           <Link
             href="/"
-            className="whitespace-nowrap py-2 font-wordmark text-[0.9rem] uppercase tracking-[0.08em] min-[400px]:text-base min-[400px]:tracking-[0.16em] sm:text-xl sm:tracking-[0.22em] xl:absolute xl:left-1/2 xl:-translate-x-1/2 xl:text-xl xl:tracking-[0.2em]"
+            aria-label={SITE_NAME}
+            className="py-1 text-[0.6875rem] sm:text-[0.8125rem] xl:absolute xl:left-1/2 xl:-translate-x-1/2"
           >
-            {SITE_NAME}
+            <Wordmark />
           </Link>
 
           <div className="flex items-center gap-2 sm:gap-3 xl:gap-7">
@@ -137,9 +139,10 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
             href="/"
             onClick={() => setMenu(false)}
             tabIndex={menu ? 0 : -1}
-            className="whitespace-nowrap font-wordmark text-[0.9rem] uppercase tracking-[0.08em] min-[400px]:text-base min-[400px]:tracking-[0.16em] sm:text-xl sm:tracking-[0.22em]"
+            aria-label={SITE_NAME}
+            className="py-1 text-[0.6875rem] sm:text-[0.8125rem]"
           >
-            {SITE_NAME}
+            <Wordmark />
           </Link>
           <button
             type="button"

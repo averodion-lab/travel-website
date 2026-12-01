@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cinzel, Cormorant_Garamond, Montserrat } from "next/font/google";
+import { Bodoni_Moda, Cormorant_Garamond, Montserrat, Pinyon_Script } from "next/font/google";
 import Footer from "@/components/Footer";
 import { SITE_NAME } from "@/lib/api";
 import { INDEXABLE, OG, SITE_URL } from "@/lib/seo";
@@ -12,9 +12,14 @@ const cormorant = Cormorant_Garamond({
   style: ["normal", "italic"],
 });
 
-// Only for the "Luxe Travel RV" wordmark: classic carved Roman capitals.
-const cinzel = Cinzel({
-  variable: "--font-cinzel",
+// Only for the wordmark (components/Wordmark.tsx): script "Luxe" + Bodoni capitals.
+const pinyon = Pinyon_Script({
+  variable: "--font-pinyon",
+  subsets: ["latin"],
+  weight: ["400"],
+});
+const bodoni = Bodoni_Moda({
+  variable: "--font-bodoni",
   subsets: ["latin"],
   weight: ["400"],
 });
@@ -47,7 +52,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${cinzel.variable} ${montserrat.variable} h-full antialiased`}>
+    <html lang="en" className={`${cormorant.variable} ${pinyon.variable} ${bodoni.variable} ${montserrat.variable} h-full antialiased`}>
       <body className="film-grain flex min-h-full flex-col">
         {/* Every page opens at the top, also after a reload: stop the browser
             from restoring the old scroll position. A link to a spot on a page

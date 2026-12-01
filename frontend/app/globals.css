@@ -17,8 +17,9 @@
   --color-clay-dark: #7d6139;
   --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   --font-sans: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
-  /* The "Luxe Travel RV" wordmark only (header, footer, owner dashboard). */
-  --font-wordmark: var(--font-cinzel), "Cinzel", Georgia, serif;
+  /* The wordmark only (components/Wordmark.tsx): script first word + capitals. */
+  --font-script: var(--font-pinyon), "Pinyon Script", cursive;
+  --font-caps: var(--font-bodoni), "Bodoni Moda", Georgia, serif;
 }
 
 html {
