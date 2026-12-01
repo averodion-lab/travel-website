@@ -310,6 +310,22 @@ body {
   border-radius: 50%;
   background: #fff;
 }
+/* The park chosen in the booking card: bigger, growing from its tip. */
+.pm-pin-wrap {
+  display: block;
+  width: 30px;
+  height: 40px;
+  transform-origin: 15px 38px;
+  transition: transform 0.25s ease;
+}
+.pm-pin-wrap.pm-on {
+  transform: scale(1.45);
+}
+.pm-on .pm-pin {
+  box-shadow:
+    0 0 0 3px rgba(33, 29, 26, 0.85),
+    0 8px 18px -4px rgba(33, 29, 26, 0.6);
+}
 .leaflet-marker-icon:hover .pm-pin,
 .leaflet-marker-icon:focus .pm-pin {
   transform: rotate(-45deg) scale(1.15);

@@ -43,7 +43,13 @@ export default function MapAndBooking({
 
   return (
     <>
-      <ParksMap parks={parks} compact onPick={pick} />
+      <ParksMap
+        parks={parks}
+        compact
+        onPick={pick}
+        selected={park}
+        onSelect={setPark}
+      />
       <div
         ref={form}
         id="book-now"

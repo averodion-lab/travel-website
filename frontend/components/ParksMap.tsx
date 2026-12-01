@@ -90,6 +90,17 @@ function popupHtml(p: Park) {
     </div>`;
 }
 
+/** A park's pin; `on` = the park chosen in the booking card (shown bigger). */
+function pinIcon(L: typeof import("leaflet"), p: Park, on: boolean) {
+  return L.divIcon({
+    className: "",
+    html: `<span class="pm-pin-wrap${on ? " pm-on" : ""}"><span class="pm-pin pm-${kind(p)}"><span></span></span></span>`,
+    iconSize: [30, 40],
+    iconAnchor: [15, 38],
+    popupAnchor: [0, on ? -46 : -34],
+  });
+}
+
 /** `compact` (home page): just the map, no park list beside it. */
 /** `onPick`: when given (home page), a pin's "Book the trailer here" link hands
  *  the park to the page's booking card instead of going to the trailer page. */
@@ -97,7 +108,13 @@ export default function ParksMap({
   parks,
   compact = false,
   onPick,
+  selected,
+  onSelect,
 }: {
+  /** The park chosen in the booking card: its pin is shown bigger. */
+  selected?: string;
+  /** Opening a pin's popup chooses that park in the booking card. */
+  onSelect?: (slug: string) => void;
   parks: Park[];
   compact?: boolean;
   onPick?: (slug: string) => void;
@@ -132,9 +149,13 @@ export default function ParksMap({
   // On the home page the popup's "Book" link fills in the booking card below
   // instead of leaving the page.
   const pickRef = useRef(onPick);
+  const selectRef = useRef(onSelect);
+  const selectedRef = useRef(selected);
   useEffect(() => {
     pickRef.current = onPick;
-  }, [onPick]);
+    selectRef.current = onSelect;
+    selectedRef.current = selected;
+  }, [onPick, onSelect, selected]);
   useEffect(() => {
     const el = box.current;
     if (!el) return;
@@ -230,28 +251,29 @@ export default function ParksMap({
         attribution:
           '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>',
       }).addTo(m);
+      // Phones: a popup taller than the map scrolls inside itself, so its
+      // links at the bottom are never cut off.
+      const popupMax = narrow
+        ? Math.max(220, box.current.clientHeight - 90)
+        : undefined;
       for (const p of parks) {
-        const icon = L.divIcon({
-          className: "",
-          html: `<span class="pm-pin pm-${kind(p)}"><span></span></span>`,
-          iconSize: [30, 40],
-          iconAnchor: [15, 38],
-          popupAnchor: [0, -34],
-        });
         const marker = L.marker([p.lat, p.lng], {
-          icon,
+          icon: pinIcon(L, p, p.slug === selectedRef.current),
+          zIndexOffset: p.slug === selectedRef.current ? 1000 : 0,
           title: p.name,
           alt: p.name,
           keyboard: true,
         })
           .bindPopup(popupHtml(p), {
             maxWidth: narrow ? 230 : 280,
+            maxHeight: popupMax,
             className: "pm-leaflet-popup",
             // Keep popups clear of the + and − buttons in the top-left corner.
             autoPanPaddingTopLeft: [58, 16],
             autoPanPaddingBottomRight: [16, 16],
           })
           .addTo(m);
+        marker.on("popupopen", () => selectRef.current?.(p.slug));
         pins.set(p.slug, marker);
       }
       // Boat ramps (where the jet ski goes in): shown once zoomed in on an area,
@@ -314,11 +336,42 @@ export default function ParksMap({
     for (const p of parks) {
       const pin = markers.current.get(p.slug);
       if (!pin) continue;
-      if (matches(p, only)) pin.addTo(m);
+      if (matches(p, only) || p.slug === selected) pin.addTo(m);
       else pin.remove();
     }
     showRampsRef.current();
-  }, [only, ready, parks]);
+  }, [only, ready, parks, selected]);
+
+  // The park chosen in the booking card: a bigger pin, on top, brought into view.
+  useEffect(() => {
+    const m = map.current;
+    if (!ready || !m) return;
+    let cancelled = false;
+    import("leaflet").then((L) => {
+      if (cancelled) return;
+      for (const p of parks) {
+        const pin = markers.current.get(p.slug);
+        if (!pin) continue;
+        const on = p.slug === selected;
+        // Only redraw pins that change (a redraw drops keyboard focus).
+        const shown = !!pin.getElement()?.querySelector(".pm-on");
+        if (shown !== on) pin.setIcon(pinIcon(L, p, on));
+        pin.setZIndexOffset(on ? 1000 : 0);
+        // Chosen in the booking card (not by tapping this pin): close any
+        // other park's popup and zoom in enough to tell the pin apart.
+        if (on && !pin.isPopupOpen()) {
+          m.closePopup();
+          m.flyTo(pin.getLatLng(), Math.max(m.getZoom(), 9), {
+            animate: !reducedMotion(),
+            duration: 0.9,
+          });
+        }
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [selected, ready, parks]);
 
   // Zoom to the chosen state.
   useEffect(() => {
