@@ -19,8 +19,11 @@ import { getTrailer } from "@/lib/trailer";
 /* Home page, design option E: option A's quiet luxury look (ivory, black,
    brass) with option C's motion. */
 
-// One still photo: no slideshow (the owner asked for no changing photos).
-const HERO_PHOTO = { src: "/images/smoky-sunset.jpg", alt: "Sunset over the Great Smoky Mountains" };
+const HERO_SLIDES = [
+  { src: "/images/lake-fall.jpg", alt: "An autumn forest reflected in a still lake" },
+  { src: "/images/smoky-sunset.jpg", alt: "Sunset over the Great Smoky Mountains" },
+  { src: "/images/lake-jetski.jpg", alt: "A jet ski crossing a lake at golden hour" },
+];
 
 function Icon({ children }: { children: ReactNode }) {
   return (
@@ -79,15 +82,15 @@ async function HeroRate() {
 function Hero() {
   return (
     <section className="relative flex h-[100svh] min-h-[44rem] items-end overflow-hidden text-cream">
-      <Image
-        src={HERO_PHOTO.src}
-        alt={HERO_PHOTO.alt}
-        fill
-        priority
-        fetchPriority="high"
-        sizes="100vw"
-        className="object-cover"
-      />
+      {/* Photos fade and slowly zoom (see .lux-slide). `isolate` keeps their
+          z-index inside this box; delays start early so photo 1 shows at once. */}
+      <div className="absolute inset-0 isolate">
+        {HERO_SLIDES.map((s, i) => (
+          <div key={s.src} className="lux-slide absolute inset-0" style={{ animationDelay: `${i * 5 - 1.2}s` }}>
+            <Image src={s.src} alt={i === 0 ? s.alt : ""} fill priority={i === 0} fetchPriority={i === 0 ? "high" : undefined} sizes="100vw" className="object-cover" />
+          </div>
+        ))}
+      </div>
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-black/40" />
       <div className="relative mx-auto w-full max-w-7xl px-5 pb-8 sm:px-8 sm:pb-10">
         <p className="lux-label lux-fade text-cream/85" style={{ animationDelay: "0.2s" }}>

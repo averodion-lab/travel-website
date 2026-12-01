@@ -589,6 +589,20 @@ body {
   text-transform: uppercase;
 }
 /* Hero photos crossfade and slowly zoom out, one after another, 3.5 s each (10.5s loop). */
+/* Hero photos: 5 s each, 15 s loop. The new photo fades in (1.2 s) ON TOP of
+   the old one, which stays fully visible underneath until the fade is done,
+   so the ivory page never shows through. Each photo zooms out slowly. */
+@keyframes lux-slide {
+  0% { opacity: 0; z-index: 2; transform: scale(1.1); }
+  8% { opacity: 1; }
+  33.33% { z-index: 2; }
+  33.34% { z-index: 1; }
+  41.5% { opacity: 1; z-index: 1; }
+  41.51% { opacity: 0; z-index: 0; transform: scale(1); }
+  100% { opacity: 0; z-index: 0; transform: scale(1); }
+}
+.lux-slide { opacity: 0; animation: lux-slide 15s ease-in-out infinite; }
+.lux-slide:first-child { opacity: 1; }
 /* Headline lines rise out of a mask. */
 @keyframes lux-up { from { transform: translateY(105%); } to { transform: none; } }
 .lux-line { display: block; overflow: hidden; padding-bottom: 0.08em; }
@@ -625,11 +639,12 @@ body {
 .lux-grow { transform: scaleX(0); transition: transform 1.2s ease 0.3s; }
 .in .lux-grow { transform: scaleX(1); }
 @media (prefers-reduced-motion: reduce) {
-  .lux-line > *, .lux-fade, .lux-cue, .lux-shine::after {
+  .lux-slide, .lux-line > *, .lux-fade, .lux-cue, .lux-shine::after {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
   }
+  .lux-slide:not(:first-child) { opacity: 0 !important; }
   .lux-clip, .lux-settle, .lux-rise, .lux-grow {
     transition: none !important;
     clip-path: none !important;
