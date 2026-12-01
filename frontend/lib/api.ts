@@ -62,6 +62,8 @@ export type Park = {
   /** The park's own page for booking a campsite; null if it books by phone. */
   booking_url: string | null;
   description: string;
+  /** One line for the map pop-up. */
+  summary: string;
   lat: number;
   lng: number;
   terrain: ("mountains" | "lake" | "offroad")[];

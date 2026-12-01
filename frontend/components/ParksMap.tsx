@@ -81,11 +81,11 @@ function popupHtml(p: Park) {
     <div class="pm-popup">
       <p class="pm-place">${esc(p.city)}, ${esc(p.state)}</p>
       <a class="pm-name" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.name)} ↗</a>
-      <p class="pm-text">${esc(p.description)}</p>
+      <p class="pm-text">${esc(p.summary)}</p>
+      ${p.booking_url ? `<a class="pm-reserve" href="${esc(p.booking_url)}" target="_blank" rel="noopener noreferrer">Reserve your campsite on the park's site ↗</a>` : ""}
+      <a class="pm-book" data-pick="${esc(p.slug)}" href="${BASE}/fleet?park=${encodeURIComponent(p.slug)}#book">Book the trailer here →</a>
       ${extras ? `<div class="pm-chips">${extras}</div>` : ""}
       ${p.ramp ? rampHtml(p.ramp, p.slug) : ""}
-      ${p.booking_url ? `<a class="pm-more" href="${esc(p.booking_url)}" target="_blank" rel="noopener noreferrer">Reserve your campsite on the park's site ↗</a>` : ""}
-      <a class="pm-book" data-pick="${esc(p.slug)}" href="${BASE}/fleet?park=${encodeURIComponent(p.slug)}#book">Book the trailer here →</a>
       <a class="pm-more" href="${BASE}/destinations/${encodeURIComponent(p.slug)}">Park details, delivery price and extras →</a>
     </div>`;
 }

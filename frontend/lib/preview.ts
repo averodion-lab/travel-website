@@ -139,6 +139,7 @@ export const PREVIEW_PARKS: ParksResponse = {
       "ramp": null,
       "slug": "vogel",
       "state": "Georgia",
+      "summary": "Below Blood Mountain, beside a mountain lake, with full-hookup sites.",
       "terrain": [
         "mountains"
       ],
@@ -175,6 +176,7 @@ export const PREVIEW_PARKS: ParksResponse = {
       "ramp": null,
       "slug": "fort-mountain",
       "state": "Georgia",
+      "summary": "Mountaintop overlooks, hiking trails and a lake with a swimming beach.",
       "terrain": [
         "mountains"
       ],
@@ -227,6 +229,7 @@ export const PREVIEW_PARKS: ParksResponse = {
       },
       "slug": "lake-nottely",
       "state": "Georgia",
+      "summary": "Blue Ridge views and direct access to Lake Nottely.",
       "terrain": [
         "lake",
         "mountains"
@@ -280,6 +283,7 @@ export const PREVIEW_PARKS: ParksResponse = {
       },
       "slug": "carolina-landing",
       "state": "South Carolina",
+      "summary": "Lakeside camping right on the shore of Lake Hartwell.",
       "terrain": [
         "lake"
       ],
@@ -316,6 +320,7 @@ export const PREVIEW_PARKS: ParksResponse = {
       "ramp": null,
       "slug": "sugar-lake",
       "state": "South Carolina",
+      "summary": "A quiet park near the Blue Ridge, around a private fishing lake.",
       "terrain": [
         "mountains"
       ],
@@ -352,6 +357,7 @@ export const PREVIEW_PARKS: ParksResponse = {
       "ramp": null,
       "slug": "bear-den",
       "state": "North Carolina",
+      "summary": "High on the Blue Ridge Parkway, with a private lake and forest trails.",
       "terrain": [
         "mountains"
       ],
@@ -388,6 +394,7 @@ export const PREVIEW_PARKS: ParksResponse = {
       "ramp": null,
       "slug": "blue-ridge-falls",
       "state": "North Carolina",
+      "summary": "A mountain retreat among creeks and waterfalls.",
       "terrain": [
         "mountains"
       ],
@@ -424,6 +431,7 @@ export const PREVIEW_PARKS: ParksResponse = {
       "ramp": null,
       "slug": "twin-creek",
       "state": "Tennessee",
+      "summary": "A wooded creekside resort on the edge of the Great Smoky Mountains.",
       "terrain": [
         "mountains"
       ],
@@ -476,6 +484,7 @@ export const PREVIEW_PARKS: ParksResponse = {
       },
       "slug": "nashville-shores",
       "state": "Tennessee",
+      "summary": "Lakefront sites on Percy Priest Lake, a short drive from Nashville.",
       "terrain": [
         "lake"
       ],
@@ -528,6 +537,7 @@ export const PREVIEW_PARKS: ParksResponse = {
       },
       "slug": "mountain-lakes",
       "state": "Alabama",
+      "summary": "Waterfront sites on 68,000-acre Lake Guntersville.",
       "terrain": [
         "lake"
       ],
@@ -580,6 +590,7 @@ export const PREVIEW_PARKS: ParksResponse = {
       },
       "slug": "red-top-mountain",
       "state": "Georgia",
+      "summary": "A wooded peninsula on Lake Allatoona, half an hour from our base.",
       "terrain": [
         "lake"
       ],
@@ -632,6 +643,7 @@ export const PREVIEW_PARKS: ParksResponse = {
       },
       "slug": "don-carter",
       "state": "Georgia",
+      "summary": "The only state park on Lake Lanier, with a sandy swimming beach.",
       "terrain": [
         "lake"
       ],
@@ -668,6 +680,7 @@ export const PREVIEW_PARKS: ParksResponse = {
       "ramp": null,
       "slug": "unicoi",
       "state": "Georgia",
+      "summary": "Mountains, a small lake and trails to Anna Ruby Falls, near Helen.",
       "terrain": [
         "mountains"
       ],
@@ -704,6 +717,7 @@ export const PREVIEW_PARKS: ParksResponse = {
       "ramp": null,
       "slug": "cloudland-canyon",
       "state": "Georgia",
+      "summary": "On the rim of a deep gorge, with waterfalls and canyon trails.",
       "terrain": [
         "mountains"
       ],
@@ -756,6 +770,7 @@ export const PREVIEW_PARKS: ParksResponse = {
       },
       "slug": "devils-fork",
       "state": "South Carolina",
+      "summary": "The only public access to clear, mountain-ringed Lake Jocassee.",
       "terrain": [
         "lake",
         "mountains"
@@ -809,6 +824,7 @@ export const PREVIEW_PARKS: ParksResponse = {
       },
       "slug": "harrison-bay",
       "state": "Tennessee",
+      "summary": "Lakeside sites and a marina on Chickamauga Lake, near Chattanooga.",
       "terrain": [
         "lake"
       ],
@@ -861,6 +877,7 @@ export const PREVIEW_PARKS: ParksResponse = {
       },
       "slug": "lake-guntersville",
       "state": "Alabama",
+      "summary": "High on the bluffs above Lake Guntersville, with trails and a beach.",
       "terrain": [
         "lake",
         "mountains"
@@ -898,6 +915,7 @@ export const PREVIEW_PARKS: ParksResponse = {
       "ramp": null,
       "slug": "quail-creek",
       "state": "Alabama",
+      "summary": "A quiet rural park with a fishing pond and a golf course.",
       "terrain": [],
       "url": "https://www.qcresort.com/"
     },
@@ -932,6 +950,7 @@ export const PREVIEW_PARKS: ParksResponse = {
       "ramp": null,
       "slug": "windrock",
       "state": "Tennessee",
+      "summary": "Hundreds of miles of off-road trails, open around the clock.",
       "terrain": [
         "offroad"
       ],
@@ -968,6 +987,7 @@ export const PREVIEW_PARKS: ParksResponse = {
       "ramp": null,
       "slug": "top-trails",
       "state": "Alabama",
+      "summary": "2,800 acres with more than 100 miles of ATV, UTV and dirt-bike trails.",
       "terrain": [
         "offroad"
       ],
@@ -1004,6 +1024,7 @@ export const PREVIEW_PARKS: ParksResponse = {
       "ramp": null,
       "slug": "carolina-adventure-world",
       "state": "South Carolina",
+      "summary": "2,600 acres with more than 100 miles of off-road trails.",
       "terrain": [
         "offroad"
       ],
@@ -1040,6 +1061,7 @@ export const PREVIEW_PARKS: ParksResponse = {
       "ramp": null,
       "slug": "durhamtown",
       "state": "Georgia",
+      "summary": "A big off-road resort east of Atlanta with 100+ miles of trails.",
       "terrain": [
         "offroad"
       ],
@@ -1076,6 +1098,7 @@ export const PREVIEW_PARKS: ParksResponse = {
       "ramp": null,
       "slug": "choccolocco",
       "state": "Alabama",
+      "summary": "A mountain off-road park with ATV trails and its own campground.",
       "terrain": [
         "offroad"
       ],

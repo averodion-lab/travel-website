@@ -159,6 +159,11 @@ class Park:
         return BOOKING_URLS.get(self.slug)
 
     @property
+    def summary(self) -> str:
+        """One line for the map pop-up; the full description is on the park page."""
+        return SUMMARIES.get(self.slug, self.description)
+
+    @property
     def addons(self) -> list[Addon]:
         return [a for a in ADDONS.values() if a.terrain == "any" or a.terrain in self.terrain]
 
@@ -172,6 +177,7 @@ class Park:
             "url": self.url,
             "booking_url": self.booking_url,
             "description": self.description,
+            "summary": self.summary,
             "lat": self.lat,
             "lng": self.lng,
             "terrain": sorted(self.terrain),
@@ -314,6 +320,35 @@ PARKS: dict[str, Park] = {
 # Each park's own page for booking a campsite (checked Nov 2026). Missing for
 # parks that only take bookings by phone (Lake Nottely, Mountain Lakes, Quail
 # Creek, Choccolocco): their website link is shown instead.
+# One line per park for the map pop-ups, short enough that the pop-up's
+# "Reserve your campsite" link shows without scrolling. Keep lib/preview.ts in sync.
+SUMMARIES: dict[str, str] = {
+    "vogel": "Below Blood Mountain, beside a mountain lake, with full-hookup sites.",
+    "fort-mountain": "Mountaintop overlooks, hiking trails and a lake with a swimming beach.",
+    "lake-nottely": "Blue Ridge views and direct access to Lake Nottely.",
+    "carolina-landing": "Lakeside camping right on the shore of Lake Hartwell.",
+    "sugar-lake": "A quiet park near the Blue Ridge, around a private fishing lake.",
+    "bear-den": "High on the Blue Ridge Parkway, with a private lake and forest trails.",
+    "blue-ridge-falls": "A mountain retreat among creeks and waterfalls.",
+    "twin-creek": "A wooded creekside resort on the edge of the Great Smoky Mountains.",
+    "nashville-shores": "Lakefront sites on Percy Priest Lake, a short drive from Nashville.",
+    "mountain-lakes": "Waterfront sites on 68,000-acre Lake Guntersville.",
+    "red-top-mountain": "A wooded peninsula on Lake Allatoona, half an hour from our base.",
+    "don-carter": "The only state park on Lake Lanier, with a sandy swimming beach.",
+    "unicoi": "Mountains, a small lake and trails to Anna Ruby Falls, near Helen.",
+    "cloudland-canyon": "On the rim of a deep gorge, with waterfalls and canyon trails.",
+    "devils-fork": "The only public access to clear, mountain-ringed Lake Jocassee.",
+    "harrison-bay": "Lakeside sites and a marina on Chickamauga Lake, near Chattanooga.",
+    "lake-guntersville": "High on the bluffs above Lake Guntersville, with trails and a beach.",
+    "quail-creek": "A quiet rural park with a fishing pond and a golf course.",
+    "windrock": "Hundreds of miles of off-road trails, open around the clock.",
+    "top-trails": "2,800 acres with more than 100 miles of ATV, UTV and dirt-bike trails.",
+    "carolina-adventure-world": "2,600 acres with more than 100 miles of off-road trails.",
+    "durhamtown": "A big off-road resort east of Atlanta with 100+ miles of trails.",
+    "choccolocco": "A mountain off-road park with ATV trails and its own campground.",
+}
+
+
 BOOKING_URLS: dict[str, str] = {
     "vogel": "https://gastateparks.reserveamerica.com/campsiteFilterAction.do?sitefilter=Campsite%20Electric&startIdx=0&contractCode=GA&parkId=530201",
     "fort-mountain": "https://gastateparks.reserveamerica.com/campsiteFilterAction.do?sitefilter=Campsite%20Electric&startIdx=0&contractCode=GA&parkId=530158",

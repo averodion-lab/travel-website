@@ -490,6 +490,20 @@ body {
   color: var(--color-bark);
   text-decoration: underline;
 }
+/* The park's own campsite booking link: right under the summary, so it
+   shows without scrolling the pop-up. */
+.pm-reserve {
+  display: block;
+  margin-top: 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--color-ink) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pm-reserve:hover {
+  color: var(--color-clay-dark) !important;
+}
 .pm-book {
   display: inline-block;
   margin-top: 0.75rem;
