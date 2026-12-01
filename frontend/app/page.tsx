@@ -6,9 +6,7 @@ import BookCta from "@/components/BookCta";
 import Header from "@/components/Header";
 import MapAndBooking from "@/components/MapAndBooking";
 import InView from "@/components/lux/InView";
-import Balance from "@/components/lux/Balance";
 import Moments from "@/components/lux/Moments";
-import RollingNumber from "@/components/lux/RollingNumber";
 import { LitStatement } from "@/components/lux/ScrollEffects";
 import StepInside from "@/components/lux/StepInside";
 import JsonLd from "@/components/JsonLd";
@@ -21,11 +19,8 @@ import { getTrailer } from "@/lib/trailer";
 /* Home page, design option E: option A's quiet luxury look (ivory, black,
    brass) with option C's motion. */
 
-const HERO_SLIDES = [
-  { src: "/images/lake-fall.jpg", alt: "An autumn forest reflected in a still lake" },
-  { src: "/images/smoky-sunset.jpg", alt: "Sunset over the Great Smoky Mountains" },
-  { src: "/images/lake-jetski.jpg", alt: "A jet ski crossing a lake at golden hour" },
-];
+// One still photo: no slideshow (the owner asked for no changing photos).
+const HERO_PHOTO = { src: "/images/smoky-sunset.jpg", alt: "Sunset over the Great Smoky Mountains" };
 
 function Icon({ children }: { children: ReactNode }) {
   return (
@@ -75,16 +70,26 @@ const STEPS = [
   ["Arrive and unwind", "Walk in to a home that is ready. We stay a phone call away."],
 ];
 
+/** The nightly rate in the hero, from the API (falls back to $299). */
+async function HeroRate() {
+  const camper = await getTrailer();
+  return <span className="text-4xl font-light tabular-nums sm:text-5xl">{rate(camper?.daily_rate ?? 299)}</span>;
+}
+
 function Hero() {
   return (
-    <section className="relative flex h-[100svh] min-h-[38rem] items-end overflow-hidden text-cream">
-      {HERO_SLIDES.map((s, i) => (
-        <div key={s.src} className="lux-slide absolute inset-0" style={{ animationDelay: `${i * 3.5}s` }}>
-          <Image src={s.src} alt={i === 0 ? s.alt : ""} fill priority={i === 0} fetchPriority={i === 0 ? "high" : undefined} sizes="100vw" className="object-cover" />
-        </div>
-      ))}
+    <section className="relative flex h-[100svh] min-h-[44rem] items-end overflow-hidden text-cream">
+      <Image
+        src={HERO_PHOTO.src}
+        alt={HERO_PHOTO.alt}
+        fill
+        priority
+        fetchPriority="high"
+        sizes="100vw"
+        className="object-cover"
+      />
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-black/40" />
-      <div className="relative mx-auto w-full max-w-7xl px-5 pb-16 sm:px-8 sm:pb-24">
+      <div className="relative mx-auto w-full max-w-7xl px-5 pb-8 sm:px-8 sm:pb-10">
         <p className="lux-label lux-fade text-cream/85" style={{ animationDelay: "0.2s" }}>
           Luxury camping in the Southeast
         </p>
@@ -103,6 +108,20 @@ function Hero() {
           <a href="#experience" className="tap lux-label border-b border-current pb-1">
             Discover the experience
           </a>
+        </div>
+        {/* The price, up front: visitors leave when they can't find it. */}
+        <div className="lux-fade mt-10 flex flex-col gap-3 border-t border-cream/25 pt-6 sm:mt-14 sm:flex-row sm:items-end sm:gap-12 sm:pt-8" style={{ animationDelay: "1.1s" }}>
+          <p className="flex items-baseline gap-2">
+            <span className="lux-label text-cream/70">From</span>
+            <Suspense fallback={<span className="text-4xl font-light tabular-nums sm:text-5xl">$299</span>}>
+              <HeroRate />
+            </Suspense>
+            <span className="text-sm text-cream/80">a night</span>
+          </p>
+          <p className="max-w-xl text-sm leading-relaxed text-cream/80">
+            2-night minimum. Linens, kitchenware, Starlink and laundry included. Delivered and set up at your campsite
+            for $4.50 a road mile.
+          </p>
         </div>
       </div>
       <div className="lux-cue absolute bottom-6 right-10 hidden h-14 w-px bg-white/50 sm:block" />
@@ -161,7 +180,7 @@ async function Numbers() {
   const stats: [number, string, string][] = [
     [camper?.length_ft ? Math.round(camper.length_ft) : 40, " ft", "of private residence"],
     [camper?.sleeps ?? 6, "", "guests, two bedrooms"],
-    [parkData?.parks.length ?? 23, "", "mountain, lake and trail places"],
+    [parkData?.parks.length ?? 23, "", "parks to choose from"],
     [4, "", "slide-outs of open space"],
   ];
   return (
@@ -169,7 +188,8 @@ async function Numbers() {
       {stats.map(([value, suffix, text], i) => (
         <InView key={text} delay={i * 120} className="lux-rise px-2 py-3 text-center sm:px-5 sm:py-6">
           <dd className="font-display text-5xl sm:text-7xl">
-            <RollingNumber value={value} suffix={suffix} delay={i * 150} />
+            <span className="tabular-nums">{value}</span>
+            {suffix && <span className="ml-1 text-[0.6em]">{suffix.trim()}</span>}
           </dd>
           <dt className="lux-label mt-2 text-muted sm:mt-3">{text}</dt>
         </InView>
@@ -316,8 +336,6 @@ export default function Home() {
       </section>
 
       <Moments />
-
-      <Balance />
 
       {/* How it works */}
       <section className="mx-auto max-w-7xl px-5 pb-10 pt-8 sm:px-8 sm:py-12">

@@ -67,7 +67,7 @@ function Login({ onToken }: { onToken: (token: string) => void }) {
         <Image src="/images/blueridge-rays.jpg" alt="" fill sizes="50vw" className="object-cover" priority />
         <div className="absolute inset-0 bg-ink/45" />
         <div className="absolute inset-x-12 bottom-12 text-cream">
-          <p className="font-display text-6xl uppercase leading-[0.9]">{SITE_NAME}</p>
+          <p className="font-wordmark text-5xl uppercase leading-[1.05]">{SITE_NAME}</p>
           <p className="script mt-2 text-5xl">Owner dashboard</p>
         </div>
       </div>
@@ -223,7 +223,7 @@ function Dashboard({ token, signOut }: { token: string; signOut: () => void }) {
       {/* The dashboard covers the whole window, site footer included. Sidebar is a bottom bar on phones. */}
       <nav className="fixed inset-x-0 bottom-0 z-40 flex bg-ink text-cream lg:inset-y-0 lg:right-auto lg:w-64 lg:flex-col" aria-label="Admin">
         <div className="hidden px-7 pb-8 pt-8 lg:block">
-          <Link href="/" className="font-display text-2xl uppercase tracking-[0.12em]">{SITE_NAME}</Link>
+          <Link href="/" className="whitespace-nowrap font-wordmark text-xl uppercase tracking-[0.12em]">{SITE_NAME}</Link>
           <p className="eyebrow mt-2 text-cream/40">Owner dashboard</p>
         </div>
         <ul className="flex flex-1 lg:flex-col lg:gap-1 lg:px-4">

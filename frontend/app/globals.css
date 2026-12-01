@@ -17,6 +17,8 @@
   --color-clay-dark: #7d6139;
   --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   --font-sans: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
+  /* The "Luxe Travel RV" wordmark only (header, footer, owner dashboard). */
+  --font-wordmark: var(--font-cinzel), "Cinzel", Georgia, serif;
 }
 
 html {
@@ -587,15 +589,6 @@ body {
   text-transform: uppercase;
 }
 /* Hero photos crossfade and slowly zoom out, one after another, 3.5 s each (10.5s loop). */
-@keyframes lux-slide {
-  0% { opacity: 0; transform: scale(1.14); }
-  6% { opacity: 1; }
-  33% { opacity: 1; }
-  40% { opacity: 0; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1); }
-}
-.lux-slide { opacity: 0; animation: lux-slide 10.5s linear infinite; }
-.lux-slide:first-child { opacity: 1; }
 /* Headline lines rise out of a mask. */
 @keyframes lux-up { from { transform: translateY(105%); } to { transform: none; } }
 .lux-line { display: block; overflow: hidden; padding-bottom: 0.08em; }
@@ -632,12 +625,11 @@ body {
 .lux-grow { transform: scaleX(0); transition: transform 1.2s ease 0.3s; }
 .in .lux-grow { transform: scaleX(1); }
 @media (prefers-reduced-motion: reduce) {
-  .lux-slide, .lux-line > *, .lux-fade, .lux-cue, .lux-shine::after {
+  .lux-line > *, .lux-fade, .lux-cue, .lux-shine::after {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
   }
-  .lux-slide:not(:first-child) { opacity: 0 !important; }
   .lux-clip, .lux-settle, .lux-rise, .lux-grow {
     transition: none !important;
     clip-path: none !important;
@@ -645,19 +637,6 @@ body {
     transform: none !important;
   }
 }
-
-/* "Everything, in balance" (components/lux/Balance.tsx): the circle draws
-   itself, the active point pulses, its line fades in. Children rise in when
-   the section arrives. */
-.balance.in .lux-rise { opacity: 1; transform: none; }
-.balance.in .lux-rise:nth-child(2) { transition-delay: 0.15s; }
-.balance.in .lux-rise:nth-child(3) { transition-delay: 0.3s; }
-.balance-ring { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 2.2s cubic-bezier(0.6, 0, 0.2, 1) 0.3s; }
-.in .balance-ring { stroke-dashoffset: 0; }
-@keyframes balance-pulse { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(2.2); opacity: 0; } }
-.balance-pulse { transform-box: fill-box; transform-origin: center; animation: balance-pulse 1.8s ease-out infinite; }
-@keyframes balance-text { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.balance-text { animation: balance-text 0.6s ease-out; }
 
 /* Film grain: a very faint moving texture over the whole site, so photos
    from different sources feel like one shoot. Grey noise, blended softly. */
@@ -680,9 +659,7 @@ body {
   100% { transform: translate(1%, 3%); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .balance-ring { stroke-dashoffset: 0; transition: none; }
-  .balance.in .lux-rise, .balance .lux-rise { opacity: 1; transform: none; }
-  .balance-pulse, .balance-text, .film-grain::after { animation: none; }
+  .film-grain::after { animation: none; }
 }
 
 

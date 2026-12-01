@@ -21,7 +21,7 @@ export default function Footer() {
     <footer className="bg-ink text-cream">
       <div className="mx-auto flex max-w-7xl flex-col items-center px-5 pb-8 pt-12 text-center sm:px-8 sm:pb-10 sm:pt-14 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-10 lg:py-9 lg:text-left">
         <div>
-          <p className="font-display text-2xl uppercase tracking-[0.3em] sm:text-3xl lg:text-2xl">{SITE_NAME}</p>
+          <p className="whitespace-nowrap font-wordmark text-xl uppercase tracking-[0.2em] sm:text-2xl lg:text-xl">{SITE_NAME}</p>
           <p className="mx-auto mt-3 max-w-md font-display text-lg italic leading-snug text-cream/70 sm:mt-5 sm:text-xl lg:mx-0 lg:mt-1.5 lg:max-w-xs lg:text-base">
             A luxury residence, delivered and prepared in the mountains and by the lakes of the Southeast.
           </p>

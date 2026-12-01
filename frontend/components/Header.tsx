@@ -15,9 +15,10 @@ const NAV = [
   { href: "/contact", label: "Contact" },
 ];
 
-// Desktop: four links left of the name, three to its right (plus Reserve).
-const LEFT = NAV.slice(0, 4);
-const RIGHT = NAV.slice(4);
+// Desktop shows only four links, two each side of the name (plus Reserve);
+// Gallery, Policies and Contact stay in the phone menu and the footer.
+const LEFT = [NAV[0], NAV[2]];
+const RIGHT = [NAV[3], NAV[4]];
 
 function NavLinks({ pathname, items = NAV }: { pathname: string; items?: typeof NAV }) {
   return (
@@ -89,7 +90,7 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
 
           <Link
             href="/"
-            className="whitespace-nowrap py-2 font-display text-[0.95rem] uppercase tracking-[0.1em] min-[400px]:text-lg min-[400px]:tracking-[0.18em] sm:text-2xl sm:tracking-[0.26em] xl:absolute xl:left-1/2 xl:-translate-x-1/2 xl:text-xl xl:tracking-[0.2em]"
+            className="whitespace-nowrap py-2 font-wordmark text-[0.9rem] uppercase tracking-[0.08em] min-[400px]:text-base min-[400px]:tracking-[0.16em] sm:text-xl sm:tracking-[0.22em] xl:absolute xl:left-1/2 xl:-translate-x-1/2 xl:text-xl xl:tracking-[0.2em]"
           >
             {SITE_NAME}
           </Link>
@@ -136,7 +137,7 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
             href="/"
             onClick={() => setMenu(false)}
             tabIndex={menu ? 0 : -1}
-            className="whitespace-nowrap font-display text-[0.95rem] uppercase tracking-[0.1em] min-[400px]:text-lg min-[400px]:tracking-[0.18em] sm:text-2xl sm:tracking-[0.26em]"
+            className="whitespace-nowrap font-wordmark text-[0.9rem] uppercase tracking-[0.08em] min-[400px]:text-base min-[400px]:tracking-[0.16em] sm:text-xl sm:tracking-[0.22em]"
           >
             {SITE_NAME}
           </Link>
