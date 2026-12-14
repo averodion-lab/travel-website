@@ -27,7 +27,7 @@ const sitemap =
 
 // Crawlers may read everything public; the booking steps, the manage page and
 // the owner dashboard are private.
-const robots = `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /book\nDisallow: /booking/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
+const robots = `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /book$\nDisallow: /book?\nDisallow: /book.html\nDisallow: /booking/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
 
 await writeFile(path.join(PUBLIC, "sitemap.xml"), sitemap);
 await writeFile(path.join(PUBLIC, "robots.txt"), robots);

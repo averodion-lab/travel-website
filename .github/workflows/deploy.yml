@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy luxetravelrv.com (GitHub Pages)
 
 on:
   push:
@@ -35,11 +35,12 @@ jobs:
         working-directory: frontend
         run: npm ci
 
-      - name: Build Next.js preview static export
+      # The live site at luxetravelrv.com: booking and payments switched off
+      # (build:preview), indexed by search engines (NEXT_PUBLIC_SITE_URL).
+      - name: Build Next.js static export (booking off)
         working-directory: frontend
         env:
-          BASE_PATH: /travel-website
-          NEXT_PUBLIC_BASE_PATH: /travel-website
+          NEXT_PUBLIC_SITE_URL: https://luxetravelrv.com
         run: |
           npm run build:preview
           touch out/.nojekyll
