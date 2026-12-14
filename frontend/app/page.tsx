@@ -10,7 +10,7 @@ import Moments from "@/components/lux/Moments";
 import { LitStatement } from "@/components/lux/ScrollEffects";
 import StepInside from "@/components/lux/StepInside";
 import JsonLd from "@/components/JsonLd";
-import { SITE_NAME } from "@/lib/api";
+import { CONTACT_EMAIL, SITE_NAME } from "@/lib/api";
 import { OG, pageMeta, SITE_URL } from "@/lib/seo";
 import { rate } from "@/lib/format";
 import { getParks } from "@/lib/parks";
@@ -277,6 +277,7 @@ const BUSINESS_LD = {
   areaServed: ["Atlanta metropolitan area", "North Georgia", "Georgia", "Tennessee", "North Carolina", "South Carolina", "Alabama"],
   knowsAbout: ["RV rental", "Fifth wheel rental", "Camper rental", "RV delivery and setup", "Glamping"],
   priceRange: "$$$",
+  email: CONTACT_EMAIL,
 };
 
 export default function Home() {

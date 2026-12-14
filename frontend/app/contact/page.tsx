@@ -3,6 +3,7 @@ import Link from "next/link";
 import BookCta from "@/components/BookCta";
 import Header from "@/components/Header";
 import PageHero from "@/components/PageHero";
+import { CONTACT_EMAIL } from "@/lib/api";
 import { OG, pageMeta } from "@/lib/seo";
 import ContactForm from "./ContactForm";
 
@@ -38,6 +39,12 @@ export default function ContactPage() {
               reserve online
             </Link>{" "}
             and see your exact price.
+          </p>
+          <p className="mt-4 text-sm sm:text-base">
+            <span className="lux-label text-clay-dark">Email</span>{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="tap ml-2 text-ink underline">
+              {CONTACT_EMAIL}
+            </a>
           </p>
           <ul className="mt-6 space-y-4 sm:mt-12 sm:space-y-8">
             {TOPICS.map(([title, text]) => (

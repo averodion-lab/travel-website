@@ -2,6 +2,9 @@ import { PREVIEW, previewApi } from "./preview";
 
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5001").replace(/\/$/, "");
 export const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME ?? "Luxe Travel RV";
+/** Public contact address, shown in the footer, contact page and the
+ *  "booking opens soon" screen. */
+export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "luxetravelrv@gmail.com";
 
 export type Camper = {
   id: number;

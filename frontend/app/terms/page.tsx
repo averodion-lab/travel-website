@@ -118,7 +118,7 @@ export default function TermsPage() {
         <LegalSection title="7. Law and contact">
           <p>
             These terms are governed by the laws of the State of Georgia, USA. If something goes wrong, please{" "}
-            <Link href="/contact">write to us</Link> first; we&apos;d much rather sort it out together. Post: [Business
+            <Link href="/contact">write to us</Link> (<a href="mailto:luxetravelrv@gmail.com">luxetravelrv@gmail.com</a>) first; we&apos;d much rather sort it out together. Post: [Business
             legal name], [Mailing address].
           </p>
         </LegalSection>

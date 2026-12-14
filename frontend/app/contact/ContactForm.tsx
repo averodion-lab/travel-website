@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { api } from "@/lib/api";
+import { api, CONTACT_EMAIL } from "@/lib/api";
+import { PREVIEW } from "@/lib/preview";
 
 /** Contact form: the message is emailed to the owner, who can reply to it
  *  directly. Nothing is stored. A hidden "website" field catches bots. */
@@ -12,6 +13,18 @@ export default function ContactForm() {
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
+    if (PREVIEW) {
+      // No server yet: hand the message to the visitor's own email app.
+      if (form.get("website")) return;
+      const field = (k: string) => String(form.get(k) ?? "").trim();
+      const lines = [field("message"), "", `Name: ${field("name")}`, `Email: ${field("email")}`];
+      if (field("phone")) lines.push(`Phone: ${field("phone")}`);
+      if (field("dates")) lines.push(`Dates: ${field("dates")}`);
+      const body = lines.join("\n");
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Question about a stay")}&body=${encodeURIComponent(body)}`;
+      setState("sent");
+      return;
+    }
     setState("sending");
     setError("");
     try {
@@ -30,12 +43,19 @@ export default function ContactForm() {
   if (state === "sent") {
     return (
       <div className="lux-rise in self-start bg-white p-8 sm:p-12" role="status">
-        <p className="lux-label text-clay">Message sent</p>
+        <p className="lux-label text-clay">{PREVIEW ? "Your email is ready" : "Message sent"}</p>
         <p className="mt-4 font-display text-4xl">
           Thank you. <em>We&apos;ll be in touch soon.</em>
         </p>
         <p className="mt-4 leading-relaxed text-muted">
-          We usually reply within a day. Keep an eye on your inbox, and your spam folder just in case.
+          {PREVIEW ? (
+            <>
+              Your email app opened with your message: press send there. If nothing opened, write to us at{" "}
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-ink underline">{CONTACT_EMAIL}</a>.
+            </>
+          ) : (
+            "We usually reply within a day. Keep an eye on your inbox, and your spam folder just in case."
+          )}
         </p>
       </div>
     );

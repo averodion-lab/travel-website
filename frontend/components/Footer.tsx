@@ -1,7 +1,7 @@
 import Link from "next/link";
 import CardLogos from "@/components/CardLogos";
 import Wordmark from "@/components/Wordmark";
-import { SITE_NAME } from "@/lib/api";
+import { CONTACT_EMAIL, SITE_NAME } from "@/lib/api";
 
 const LINKS = [
   { href: "/fleet", label: "The Residence" },
@@ -48,6 +48,9 @@ export default function Footer() {
           <p className="lux-label mt-5 text-cream/50 sm:mt-8 lg:mt-0 lg:text-right">
             Georgia · The Carolinas · Tennessee · Alabama
           </p>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="tap mt-3 text-sm text-cream/80 transition-colors hover:text-clay">
+            {CONTACT_EMAIL}
+          </a>
           <CardLogos className="mt-5 justify-center sm:mt-6 lg:mt-3" />
         </div>
       </div>

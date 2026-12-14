@@ -21,6 +21,7 @@ import {
   type ParksResponse,
   type QuoteResponse,
   type TypedPlace,
+  CONTACT_EMAIL,
 } from "@/lib/api";
 import { STATE_ORDER } from "@/lib/parks";
 import { addonLineLabel, onlyOffered, qtyOf, withQty } from "@/lib/addons";
@@ -268,10 +269,16 @@ export default function BookingForm() {
           Almost there.
         </h2>
         <p className="mx-auto mt-6 max-w-md leading-relaxed text-bark">
-          This is a preview of our booking system, which isn&apos;t switched on
-          yet. Your card was not charged, no booking was made, and the details
-          you entered were not sent anywhere.
+          Online booking isn&apos;t switched on yet, so nothing was booked or
+          charged and your details were not sent anywhere. To reserve these
+          dates now, email us and we&apos;ll take it from there.
         </p>
+        <a
+          href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Booking request: ${longDate(start!)} to ${longDate(end!)}`)}&body=${encodeURIComponent(`Hello, I'd like to book ${q.days} nights, ${longDate(start!)} to ${longDate(end!)}. The site showed a total of ${money(q.total)}.\n\nName:\nPhone:\nCampground:\n`)}`}
+          className="btn btn-primary mt-8"
+        >
+          Email {CONTACT_EMAIL}
+        </a>
         <dl className="mx-auto mt-8 grid max-w-md grid-cols-2 gap-px border border-line bg-line text-left text-sm">
           <div className="bg-cream px-4 py-3">
             <dt className="label !mb-1">Pickup</dt>

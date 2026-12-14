@@ -109,7 +109,7 @@ export default function PrivacyPage() {
         <LegalSection title="Changes and contact">
           <p>
             If this policy changes, the date at the top changes with it. Questions about your information:{" "}
-            <Link href="/contact">write to us</Link>, or by post to [Business legal name], [Mailing address].
+            <Link href="/contact">write to us</Link> at <a href="mailto:luxetravelrv@gmail.com">luxetravelrv@gmail.com</a>, or by post to [Business legal name], [Mailing address].
           </p>
         </LegalSection>
       </LegalPage>
