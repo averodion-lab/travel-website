@@ -20,7 +20,7 @@ export const TRAILER_SLUG = "montana";
 
 /** Open Graph preview images (1200×630, scripts/og-images.mjs). */
 export const OG = {
-  home: "/images/og/home.jpg",
+  home: "/images/og/home.jpg?v=lake", // new address so apps fetch the new picture
   trailer: "/images/og/trailer.jpg",
   interior: "/images/og/interior.jpg",
   lake: "/images/og/lake.jpg",

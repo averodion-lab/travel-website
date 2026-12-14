@@ -10,7 +10,7 @@ const OUT = path.join(IMAGES, "og");
 
 // name → [source photo, focus]
 const SOURCES = {
-  home: ["montana/campside.jpg", "centre"],
+  home: ["lake-fall.jpg", "centre"], // the first hero photo
   trailer: ["montana/exterior.jpg", "centre"],
   interior: ["montana/living-1.jpg", "centre"],
   lake: ["lake-campsite.jpg", "centre"],

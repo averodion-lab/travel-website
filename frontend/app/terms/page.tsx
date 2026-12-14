@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMeta({
   description:
     "The terms for using this website and renting the trailer: booking and payment, cancellation, the security deposit, your responsibilities and ours.",
   path: "/terms",
-  image: OG.trailer,
+  image: OG.home,
 });
 
 export default function TermsPage() {

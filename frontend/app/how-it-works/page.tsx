@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMeta({
   description:
     "Pick your dates, pay a deposit, and we deliver the trailer to your campsite, level it and hook it up. Or tow it yourself or rent our truck.",
   path: "/how-it-works",
-  image: OG.trailer,
+  image: OG.mountains,
 });
 
 const STEPS = [
