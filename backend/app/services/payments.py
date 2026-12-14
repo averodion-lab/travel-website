@@ -34,6 +34,9 @@ def start_checkout(booking: Booking) -> str:
         client_reference_id=booking.reference,
         metadata={"booking_reference": booking.reference},
         expires_at=int(time.time()) + STRIPE_SESSION_SECONDS,
+        # Bank debits settle days later, long after our 35-minute date hold,
+        # so the dates could go to someone else before the money arrives.
+        excluded_payment_method_types=["us_bank_account"],
         line_items=[
             {
                 "quantity": 1,

@@ -93,17 +93,19 @@ function Hero() {
       </div>
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-black/40" />
       <div className="relative mx-auto w-full max-w-7xl px-5 pb-8 sm:px-8 sm:pb-10">
-        <p className="lux-label lux-fade text-cream/85" style={{ animationDelay: "0.2s" }}>
-          Luxury camping in the Southeast
-        </p>
-        <h1 className="mt-5 font-display text-[3.2rem] font-normal leading-[1.02] sm:text-[5.5rem]">
+        {/* The search words go in the small line above (the page's h1); the
+            big headline is the mood line, so it is a <p>. */}
+        <h1 className="lux-label lux-fade text-cream/85" style={{ animationDelay: "0.2s" }}>
+          Luxury RV rental near Atlanta, delivered to your campsite
+        </h1>
+        <p className="mt-5 font-display text-[3.2rem] font-normal leading-[1.02] sm:text-[5.5rem]">
           <span className="lux-line">
             <span style={{ animationDelay: "0.35s" }}>Nature, with</span>
           </span>
           <span className="lux-line">
             <em style={{ animationDelay: "0.55s" }}>hotel comfort.</em>
           </span>
-        </h1>
+        </p>
         <div className="lux-fade mt-10 flex flex-wrap items-center gap-6" style={{ animationDelay: "0.95s" }}>
           <a href="#book-now" className="btn btn-light lux-shine">
             Reserve your stay
@@ -252,9 +254,9 @@ async function Parks() {
 }
 
 export const metadata: Metadata = pageMeta({
-  title: "Luxury RV Rental Delivered to Your Campsite",
+  title: "Luxury RV Rental Near Atlanta, Delivered",
   description:
-    "Rent a luxury 40 ft fifth wheel from Canton, GA. We deliver and set it up at campgrounds across Georgia, the Smokies and the Southeast. Book online.",
+    "Luxury fifth wheel RV rental near Atlanta. We deliver and set up a 40 ft camper at your campsite in North Georgia, the Smokies and the Southeast.",
   path: "/",
   image: OG.home,
 });
@@ -263,14 +265,17 @@ export const metadata: Metadata = pageMeta({
  *  email and the street address go in here once the owner supplies them. */
 const BUSINESS_LD = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  // AutoRental is the LocalBusiness type for vehicle (incl. RV) rental.
+  "@type": "AutoRental",
   name: SITE_NAME,
   url: `${SITE_URL}/`,
   image: `${SITE_URL}${OG.home}`,
   description:
-    "Luxury fifth-wheel RV rental delivered and set up at campgrounds across Georgia, Tennessee, the Carolinas and Alabama.",
+    "Luxury fifth wheel RV rental near Atlanta, delivered and set up at campgrounds across Georgia, Tennessee, the Carolinas and Alabama.",
   address: { "@type": "PostalAddress", addressLocality: "Canton", addressRegion: "GA", addressCountry: "US" },
-  areaServed: ["Georgia", "Tennessee", "North Carolina", "South Carolina", "Alabama"],
+  geo: { "@type": "GeoCoordinates", latitude: 34.2368, longitude: -84.4908 },
+  areaServed: ["Atlanta metropolitan area", "North Georgia", "Georgia", "Tennessee", "North Carolina", "South Carolina", "Alabama"],
+  knowsAbout: ["RV rental", "Fifth wheel rental", "Camper rental", "RV delivery and setup", "Glamping"],
   priceRange: "$$$",
 };
 

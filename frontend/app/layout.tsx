@@ -39,11 +39,18 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `Luxury RV Rental Delivered to Your Campsite | ${SITE_NAME}`,
+    default: `Luxury RV Rental Near Atlanta, Delivered | ${SITE_NAME}`,
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Rent a luxury 40 ft fifth wheel from Canton, GA. We deliver and set it up at campgrounds across Georgia, the Smokies and the Southeast. Book online.",
+    "Luxury fifth wheel RV rental near Atlanta. We deliver and set up a 40 ft camper at your campsite in North Georgia, the Smokies and the Southeast.",
+  // Google ignores this tag; Bing and a few others still glance at it. The
+  // words that count are in titles, headings and page text.
+  keywords: [
+    "RV rental Atlanta", "RV rental Georgia", "fifth wheel rental", "camper rental near me",
+    "RV rental delivered to campsite", "RV delivery and setup", "luxury RV rental", "glamping Georgia",
+    "North Georgia RV rental", "Blue Ridge RV rental", "Lake Lanier RV rental", "Smoky Mountains RV rental",
+  ],
   applicationName: SITE_NAME,
   openGraph: { siteName: SITE_NAME, type: "website", locale: "en_US", images: [OG.home] },
   twitter: { card: "summary_large_image" },

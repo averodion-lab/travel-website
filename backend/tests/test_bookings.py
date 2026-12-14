@@ -225,3 +225,51 @@ def test_webhook_confirms_pending_booking_once(client, app, camper, sent_emails,
         assert client.post("/api/webhooks/stripe", data=b"{}").status_code == 200
     assert db.session.get(Booking, b.id).status == BookingStatus.CONFIRMED
     assert len(sent_emails) == 2  # one customer + one owner, not four
+
+
+def _signed(payload: bytes, secret: str) -> str:
+    """A Stripe-Signature header, made the way Stripe makes it."""
+    import hashlib
+    import hmac
+    import time
+
+    t = int(time.time())
+    sig = hmac.new(secret.encode(), f"{t}.".encode() + payload, hashlib.sha256).hexdigest()
+    return f"t={t},v1={sig}"
+
+
+def test_webhook_accepts_a_correctly_signed_event(client, app, camper, sent_emails):
+    """No monkeypatching: the real signature check runs."""
+    import json
+
+    app.config["STRIPE_WEBHOOK_SECRET"] = "whsec_test"
+    b = make_booking(camper, day(10), day(14), status=BookingStatus.PENDING, ref="BK-SIGNED")
+    payload = json.dumps({
+        "id": "evt_1", "object": "event", "type": "checkout.session.completed",
+        "data": {"object": {"object": "checkout.session", "client_reference_id": "BK-SIGNED", "payment_status": "paid"}},
+    }).encode()
+    res = client.post("/api/webhooks/stripe", data=payload,
+                      headers={"Stripe-Signature": _signed(payload, "whsec_test"), "Content-Type": "application/json"})
+    assert res.status_code == 200
+    assert db.session.get(Booking, b.id).status == BookingStatus.CONFIRMED
+
+
+def test_late_webhook_does_not_revive_a_booking_the_guest_cancelled(client, app, camper, sent_emails, monkeypatch):
+    """Paid, then cancelled and refunded by the guest: a re-delivered
+    'checkout.session.completed' must not book the dates again."""
+    app.config["STRIPE_WEBHOOK_SECRET"] = "whsec_test"
+    b = make_booking(camper, day(10), day(14), status=BookingStatus.PENDING, ref="BK-REFUND")
+    event = {
+        "type": "checkout.session.completed",
+        "data": {"object": {"client_reference_id": "BK-REFUND", "payment_status": "paid"}},
+    }
+    monkeypatch.setattr("app.services.payments.parse_webhook", lambda payload, sig: event)
+    assert client.post("/api/webhooks/stripe", data=b"{}").status_code == 200
+    b = db.session.get(Booking, b.id)
+    assert b.status == BookingStatus.CONFIRMED
+
+    from app.services import bookings as booking_service
+    booking_service.cancel_booking(b)  # the guest cancels (refund made)
+
+    assert client.post("/api/webhooks/stripe", data=b"{}").status_code == 200  # Stripe retries
+    assert db.session.get(Booking, b.id).status == BookingStatus.CANCELLED

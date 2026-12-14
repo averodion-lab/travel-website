@@ -249,6 +249,11 @@ def confirm_booking(booking: Booking) -> bool:
         return False
 
     was_cancelled = booking.status == BookingStatus.CANCELLED
+    if was_cancelled and booking.confirmed_at is not None:
+        # Cancelled after it was paid (guest or owner, refund handled then).
+        # A re-delivered Stripe event must not book the dates again.
+        current_app.logger.info("Ignoring payment event for cancelled booking %s", booking.reference)
+        return False
     booking.status = BookingStatus.CONFIRMED
     booking.confirmed_at = utcnow()
     booking.cancelled_at = None
