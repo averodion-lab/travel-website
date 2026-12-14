@@ -8,9 +8,11 @@ import sharp from "sharp";
 const IMAGES = path.resolve(import.meta.dirname, "..", "public", "images");
 const OUT = path.join(IMAGES, "og");
 
+// og/home.jpg is not made here: it is a 1200×630 screenshot of the home
+// page hero (photo, wordmark, headline, price line; buttons hidden), taken
+// in a browser from the built site. Retake it if the hero changes.
 // name → [source photo, focus]
 const SOURCES = {
-  home: ["lake-fall.jpg", "centre"], // the first hero photo
   trailer: ["montana/exterior.jpg", "centre"],
   interior: ["montana/living-1.jpg", "centre"],
   lake: ["lake-campsite.jpg", "centre"],
